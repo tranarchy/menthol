@@ -5,6 +5,8 @@ import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
+import static menthol.util.Common.*;
+
 public class RoundedRectRenderer extends PictureInPictureRenderer<RoundedRectRenderState> {
 
     private final float[] SIN_TABLE = {
@@ -61,7 +63,7 @@ public class RoundedRectRenderer extends PictureInPictureRenderer<RoundedRectRen
 
     @Override
     protected String getTextureLabel() {
-        return "nicotine: rounded rect pip";
+        return String.format("%s: rounded rect pip", modMetadata.getName());
     }
 
     @Override
