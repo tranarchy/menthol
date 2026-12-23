@@ -29,6 +29,12 @@ public abstract class BaseScreen extends Screen {
     }
 
     @Override
+    public void onClose() {
+        Settings.save();
+        super.onClose();
+    }
+
+    @Override
     public boolean mouseReleased(MouseButtonEvent mouseButtonEvent) {
         this.ctx.draggedElement = -1;
         return true;
@@ -42,7 +48,6 @@ public abstract class BaseScreen extends Screen {
                 return true;
             }
 
-            Settings.save();
             this.onClose();
         }
 
