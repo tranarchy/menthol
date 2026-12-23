@@ -29,6 +29,7 @@ public class ClickGUI extends BaseScreen {
 
     public ClickGUI() {
         Context ctx = new Context();
+        ctx.drawOutOfWindow = true;
         super(ctx, "ClickGUI");
     }
 
@@ -110,7 +111,7 @@ public class ClickGUI extends BaseScreen {
 
         if (selectedMod == null) selectedMod = mods.getFirst();
 
-        rect(ctx, maxWidth(ctx), 1, ColorUtil.ACTIVE_FOREGROUND_COLOR, -1, false);
+        rect(ctx, maxWidth(ctx) + 1, 1, ColorUtil.ACTIVE_FOREGROUND_COLOR, -1, false);
 
         columnLayout(ctx, List.of(maxWidth(ctx) / 2 - 1, 1, Layout.FILL_W), style().height(Layout.DEF_H + 1));
 
@@ -136,7 +137,7 @@ public class ClickGUI extends BaseScreen {
         }
 
         nextColumn(ctx);
-        rect(ctx, 1, Layout.FILL_H, ColorUtil.ACTIVE_FOREGROUND_COLOR, -1, false);
+        rect(ctx, 1,  ctx.window.body.y + ctx.window.body.h + 1 - ctx.body.y, ColorUtil.ACTIVE_FOREGROUND_COLOR, -1, false);
 
         nextColumn(ctx);
 
@@ -149,7 +150,7 @@ public class ClickGUI extends BaseScreen {
         }
 
         for (ModOption modOption : selectedMod.modOptions) {
-            Style style = style().indent(2).padding(modOption.subOption ? padding + 5 : padding).id(modOption.id);
+            Style style = style().indent(2).padding(modOption.subOption ? padding + 5 : padding).id(selectedMod.name + modOption.id);
 
             switch (modOption) {
                 case ToggleOption tOption:
@@ -164,7 +165,7 @@ public class ClickGUI extends BaseScreen {
                     break;
 
                 case ClickOption cOption:
-                    rowLayout(ctx, List.of(Layout.FILL_TEXT), style().height(Layout.DEF_H));
+                    rowLayout(ctx, Layout.FILL_TEXT, style().height(Layout.DEF_H));
                     if (label(ctx, cOption.name, style.hoverUnderLineColor(ColorUtil.ACTIVE_FOREGROUND_COLOR)).clicked) cOption.click();
                     break;
 
@@ -175,7 +176,7 @@ public class ClickGUI extends BaseScreen {
                     break;
 
                 case ItemSelectionOption iOption:
-                    rowLayout(ctx, List.of(Layout.FILL_TEXT), style().height(Layout.DEF_H));
+                    rowLayout(ctx, Layout.FILL_TEXT, style().height(Layout.DEF_H));
                     if (label(ctx, iOption.name, style.hoverUnderLineColor(ColorUtil.ACTIVE_FOREGROUND_COLOR)).clicked && mc.level != null) addSubWindow(ctx, new ItemSelection(ctx, iOption));
                     break;
 

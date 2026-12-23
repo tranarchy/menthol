@@ -72,7 +72,7 @@ public class HUDScreen extends BaseScreen {
             ctx.draggedElement = window.hashCode();
 
             for (String text : hudMod.texts) {
-                rowLayout(ctx, List.of(Layout.FILL_TEXT), style().height(Layout.DEF_H));
+                rowLayout(ctx, Layout.FILL_TEXT, style().height(Layout.DEF_H));
                 label(ctx, text, getButtonStyle().bgColor(ColorUtil.BACKGROUND_COLOR).height(Layout.DEF_H).borderColor(ColorUtil.getPulsatingColor()).color(ColorUtil.ACTIVE_FOREGROUND_COLOR));
             }
         }
@@ -107,7 +107,7 @@ public class HUDScreen extends BaseScreen {
                     if (hudMod.anchor == HUDMod.Anchor.TopRight || hudMod.anchor == HUDMod.Anchor.BottomRight)
                         lStyle = lStyle.attributesAdd(Attributes.ALIGN_RIGHT_X.get());
 
-                    rowLayout(ctx, List.of(mc.font.width(formattedText) + 5), lStyle);
+                    rowLayout(ctx, mc.font.width(formattedText) + 5, lStyle);
 
                     int attributes = Attributes.DRAGGABLE.get();
 

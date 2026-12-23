@@ -158,13 +158,13 @@ public class WaypointScreen extends BaseScreen {
         zCordIn = input(ctx, zCordIn, "0", CORD_REGEX, getButtonStyle().id("waypointZ"));
         serverIn = input(ctx, serverIn, "localhost", "", getButtonStyle().id("waypointServer"));
 
-        rowLayout(ctx, List.of(Layout.FILL_TEXT), style().height(Layout.DEF_H));
+        rowLayout(ctx, Layout.FILL_TEXT, style().height(Layout.DEF_H));
         String ret = dropDown(ctx, selectedDimension, dimensions, getButtonStyle().id("dimensionDropDown"));
         if (!ret.isEmpty()) selectedDimension = ret;
 
         endColumn(ctx);
 
-        rowLayout(ctx, List.of(mc.font.width("Add") + 5), style().height(Layout.DEF_H).indent(3).attributes(Attributes.ALIGN_CENTER_X.get()));
+        rowLayout(ctx, mc.font.width("Add") + 5, style().height(Layout.DEF_H).indent(3).attributes(Attributes.ALIGN_CENTER_X.get()));
 
         if (label(ctx, "Add", getButtonStyle().height(Layout.DEF_H).color(ColorUtil.ACTIVE_FOREGROUND_COLOR).attributesAdd(Attributes.ALIGN_CENTER_X.get())).clicked
             && !nameIn.isEmpty() && !xCordIn.isEmpty() && !yCordIn.isEmpty() && !zCordIn.isEmpty() && !serverIn.isEmpty()) {

@@ -514,6 +514,10 @@ public class Render2D {
         }
     }
 
+    public static void rowLayout(Context ctx, int width, Style style) {
+        rowLayout(ctx, List.of(width), style);
+    }
+
     public static void columnLayout(Context ctx, List<Integer> widths, Style style) {
         if (ctx.rowLayout != null)
             ctx.body.x = ctx.rowLayout.body.x;

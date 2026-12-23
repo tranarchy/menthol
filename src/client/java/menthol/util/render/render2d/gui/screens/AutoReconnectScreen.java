@@ -9,8 +9,6 @@ import menthol.util.render.render2d.gui.Layout;
 import menthol.util.render.render2d.gui.Rect;
 import menthol.util.render.render2d.gui.element.window.Window;
 
-import java.util.List;
-
 import static menthol.util.Common.currentServer;
 import static menthol.util.Common.mc;
 import static menthol.util.render.render2d.Render2D.*;
@@ -34,7 +32,7 @@ public class AutoReconnectScreen extends BaseScreen {
 
         label(ctx, String.format("Reconnecting in %d seconds", (delay - tick) / 20), style().attributesAdd(Attributes.ALIGN_CENTER_X.get()));
 
-        rowLayout(ctx, List.of(mc.font.width("Reconnect") + 10), style().attributesAdd(Attributes.ALIGN_CENTER_X.get()).indent(5));
+        rowLayout(ctx, mc.font.width("Reconnect") + 10, style().attributesAdd(Attributes.ALIGN_CENTER_X.get()).indent(5));
         if (label(ctx, "Reconnect", getButtonStyle().height(Layout.DEF_H).attributesAdd(Attributes.ALIGN_CENTER_X.get())).clicked) reconnect();
 
         end(ctx);
