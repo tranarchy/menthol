@@ -18,7 +18,7 @@ public class ColorSelection extends SubWindow {
 
     public ColorSelection(Context ctx, RGBOption rgbOption) {
         this.rgbOption = rgbOption;
-        super(ctx, String.format("%s - RGB", rgbOption.name), new Rect(50, 50, 160, 110));
+        super(ctx, String.format("%s - RGB", rgbOption.name), new Rect(ctx.mousePos.x + 5, ctx.mousePos.y + 5, 160, 110));
     }
 
     public void handleInput() {

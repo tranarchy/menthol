@@ -28,7 +28,7 @@ public class ItemSelection extends SubWindow {
     private String searchStr = "";
 
     public ItemSelection(Context ctx, ItemSelectionOption selectionOption) {
-        super(ctx, String.format(selectionOption.name), new Rect(50, 50, 224, 180));
+        super(ctx, String.format(selectionOption.name), new Rect(ctx.mousePos.x + 5, ctx.mousePos.y + 5, 224, 180));
 
         this.selectionOption = selectionOption;
 
@@ -62,6 +62,8 @@ public class ItemSelection extends SubWindow {
 
     @Override
     public void addElements() {
+        ctx.drawOutOfWindow = false;
+
         searchStr = input(ctx, searchStr, "Search", "", getButtonStyle().id("search" + selectionOption.name));
 
         List<ItemStack> filteredItems = items.stream().filter(
@@ -99,5 +101,7 @@ public class ItemSelection extends SubWindow {
         }
 
         endSubWindow(ctx);
+
+        ctx.drawOutOfWindow = true;
     }
 }
