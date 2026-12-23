@@ -1,11 +1,10 @@
 package menthol.mixin;
 
+import menthol.events.ExtractTooltipForNextRenderPassEvent;
+import menthol.util.EventBus;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.Items;
-import menthol.mod.mods.render.Peek;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -21,7 +20,10 @@ public class SlotWidgetMixin {
 
     @Inject(method = "extractTooltipForNextRenderPass", at = @At(value = "INVOKE", target = "updateTooltip", shift = At.Shift.AFTER), cancellable = true)
     protected void extractTooltipForNextRenderPass(final GuiGraphicsExtractor graphics, CallbackInfo info) {
-        if (slot.getItem().is(ItemTags.SHULKER_BOXES) || (slot.getItem().getItem() == Items.ENDER_CHEST && Peek.echestWasOpened)) info.cancel();
+        boolean result = EventBus.post(new ExtractTooltipForNextRenderPassEvent(slot));
+
+        if (!result)
+            info.cancel();
     }
 
 }

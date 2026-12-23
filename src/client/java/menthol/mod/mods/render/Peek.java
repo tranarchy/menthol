@@ -1,6 +1,7 @@
 package menthol.mod.mods.render;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import menthol.events.ExtractTooltipForNextRenderPassEvent;
 import net.minecraft.client.gui.Font;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.tags.ItemTags;
@@ -139,6 +140,18 @@ public class Peek extends Mod {
                         enderChestItems.add(slot.getItem());
                 });
             }
+
+            return true;
+        });
+
+        EventBus.register(ExtractTooltipForNextRenderPassEvent.class, event -> {
+            if (!this.enabled)
+                return true;
+
+            ItemStack itemStack = event.slot.getItem();
+
+            if ((shulker.enabled && itemStack.is(ItemTags.SHULKER_BOXES)) || (enderChest.enabled && itemStack.getItem() == Items.ENDER_CHEST && echestWasOpened))
+                return false;
 
             return true;
         });
